@@ -86,12 +86,12 @@
               # Allow wheel group to use sudo without password
               security.sudo.wheelNeedsPassword = false;
 
-              # Allow wheel group users to perform disk operations without password
+              # Single-user air-gapped machine: never show polkit auth dialogs,
+              # grant wheel users all actions unconditionally
               security.polkit.enable = true;
               security.polkit.extraConfig = ''
                 polkit.addRule(function(action, subject) {
-                  if (subject.isInGroup("wheel") &&
-                      action.id.indexOf("org.freedesktop.udisks2.") == 0) {
+                  if (subject.isInGroup("wheel")) {
                     return polkit.Result.YES;
                   }
                 });
