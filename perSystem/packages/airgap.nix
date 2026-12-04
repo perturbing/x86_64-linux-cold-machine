@@ -158,6 +158,11 @@
                   #
                   # Intermediate files (root.xprv, payment.xsk) are deleted after use.
 
+                  # Every file written below is owner-only: the phrase and the
+                  # signing keys are secret, and the default umask (022) would
+                  # leave them world-readable.
+                  umask 077
+
                   CARDANO_ADDRESS="${cardano-address}/bin/cardano-address"
                   CARDANO_CLI="${cardano-cli}/bin/cardano-cli"
 
